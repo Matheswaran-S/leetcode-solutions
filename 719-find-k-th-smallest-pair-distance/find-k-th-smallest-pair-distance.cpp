@@ -15,7 +15,7 @@ public:
         // 1 3 5 8 10 15 19   k = 3
         // m = 3
         // 1+1+1=3
-        int lo = 0, hi = INT_MAX, res;
+        int lo = 0, hi = 1000000, res;
         while(lo <= hi){
             int mid = lo+(hi-lo)/2;
             cout<<mid<<endl;
