@@ -1,19 +1,17 @@
 class Solution {
 public:
-    int dfs(string &t1, string &t2, int i, int j, vector<vector<int>> &dp){
-        if(i<0 || j<0) return 0;
-        if(dp[i][j] != -1) return dp[i][j];
-        if(t1[i] == t2[j]) return dp[i][j] = 1+dfs(t1, t2, i-1, j-1, dp);
-        else{
-            int mx = 0;
-            if(i>0) mx = max(mx, dfs(t1, t2, i-1, j, dp));
-            if(j>0) mx = max(mx, dfs(t1, t2, i, j-1, dp));
-            return dp[i][j] = mx;
-        }
-    }
     int longestCommonSubsequence(string t1, string t2) {
         int n = t1.size(), m = t2.size();
-        vector<vector<int>> dp(n, vector<int>(m, -1));
-        return dfs(t1, t2, n-1, m-1, dp);
+        vector<vector<int>> dp(n, vector<int>(m, 0));
+        dp[0][0] = (t1[0] == t2[0])? 1 : 0;
+        for(int j=1; j<m; j++) dp[0][j] = max((int)(t1[0] == t2[j]),dp[0][j-1]);
+        for(int i=1; i<n; i++) dp[i][0] = max((int)(t1[i] == t2[0]),dp[i-1][0]);
+        for(int i=1; i<n; i++){
+            for(int j=1; j<m; j++){
+                if(t1[i] == t2[j]) dp[i][j] = 1+dp[i-1][j-1];
+                else dp[i][j] = max(dp[i][j], max(dp[i-1][j], dp[i][j-1]));
+            }
+        }
+        return dp[n-1][m-1];
     }
 };
